@@ -1,4 +1,6 @@
 #### Table of Contents
 
 - [Home](Home)
-- [COMS Architecture](COMS-Architecture)
+- [Architecture](Architecture)
+- [Deployment Guide](Deployment-Guide)
+- [Product Roadmap](Product-Roadmap)

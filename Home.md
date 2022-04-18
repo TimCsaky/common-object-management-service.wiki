@@ -10,6 +10,6 @@ A microservice for managing access control to S3 Objects
 
 ### Contacts
 
-CDOGS is developed by the [Common Services Team](https://bcgov.github.io/common-service-showcase/).  
-Email: NR.CommonServiceShowcase@gov.bc.ca  
+COMS is developed by the [Common Services Team](https://bcgov.github.io/common-service-showcase/).
+Email: <NR.CommonServiceShowcase@gov.bc.ca>
 Community help: [Rocket.Chat](https://chat.developer.gov.bc.ca/channel/nr-common-services-showcase)

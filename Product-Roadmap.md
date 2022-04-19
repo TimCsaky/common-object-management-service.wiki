@@ -1,30 +1,43 @@
+# Product Roadmap
+
 Below is a rough outline of the features that we are targeting for COMS.
 
-## v0.1.0 - MVP
+## v0.1.0 - Minimum Viable Product (MVP)
 
-* [x] Authentication modes
-  * Unauthenticated
-  * Basic
-  * OIDC
-  * Full (Basic and OIDC)
-* [x] Accept tokens from different OIDC identity providers (eg: IDIR, BCeID)
-* [x] Upload multiple files to storage
-* [x] Expiring file download links
-* [x] Share files
-* [x] Search for OIDC users
-* [x] Public files
-* [x] Update file permissions
-* [x] File versions and version history
-* [x] Soft-delete files
+### General
+
+* [x] General Documentation
 * [x] Database action auditing
 * [x] Over 50% coverage in unit tests
-* [ ] Documentation
-* [ ] *TBD*
 
-## v0.2.0
+### Authentication
 
-* [ ] COMS Showcase application
+* [x] Multiple authentication modes
+  * [x] Unauthenticated
+  * [x] Basic
+  * [x] OIDC
+  * [x] Full (Basic and OIDC)
+* [x] Support multiple identity providers (eg: IDIR, BCeID)
+
+### Object Operations
+
+* [x] Upload multiple objects to storage
+* [x] Expiring object download links
+* [x] Object versioning and history
+
+### Permission Management
+
+* [x] Share objects
+* [x] Search for OIDC users
+* [x] Toggle object for public access
+* [x] Update and manage object permissions
+
+## v0.2.0 - Metadata & Tagging
+
+* [ ] Object metadata
 * [ ] Object tagging
-* [ ] Extended object Metadata
-* [ ] File searching
-* [ ] *TBD*
+* [ ] Object discovery via metadata/tagging
+
+## v1.0.0 - TBD
+
+* [ ] Soft-delete objects

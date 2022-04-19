@@ -6,6 +6,7 @@ A microservice for managing access control to S3 Objects
 
 - [Architecture](Architecture)
 - [Deployment Guide](Deployment-Guide)
+- [Endpoint Notes](Endpoint-Notes)
 - [Product Roadmap](Product-Roadmap)
 
 ### Contacts

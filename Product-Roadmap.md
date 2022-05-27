@@ -32,7 +32,11 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Toggle object for public access
 * [x] Update and manage object permissions
 
-## v0.2.0 - Metadata & Tagging
+## v0.2.0 - Explicit versioning
+
+* [ ] Explicit versioning
+
+## v0.3.0 - Metadata & Tagging
 
 * [ ] Object metadata
 * [ ] Object tagging

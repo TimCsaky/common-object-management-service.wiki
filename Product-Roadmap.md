@@ -35,6 +35,8 @@ Below is a rough outline of the features that we are targeting for COMS.
 ## v0.2.0 - Explicit versioning
 
 * [ ] Explicit versioning
+* [ ] Soft-delete objects
+* [ ] Improved validation layers
 
 ## v0.3.0 - Metadata & Tagging
 
@@ -44,4 +46,4 @@ Below is a rough outline of the features that we are targeting for COMS.
 
 ## v1.0.0 - TBD
 
-* [ ] Soft-delete objects
+

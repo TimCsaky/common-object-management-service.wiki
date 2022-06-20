@@ -14,10 +14,12 @@ This page outlines the general usage patterns and organization of the COMS API a
 
 Object operation endpoints directly inflence and manipulate S3 objects and information inherent to them. These set of endpoints serve as the main core of COMS, focusing on CRUD operations for the objects themselves.
 
-- `CREATE /object` and `POST /object/{objId}` accept files with a multipart/form-data body. For the create endpoint, you can specify any arbitrary number of custom-named, unique form keys for each file you want to upload; each file will be uploaded and receive their own object identifier upon completion. (You do not need to use the fieldname "anyKey" - that's just an example!)
+- `CREATE /object` and `POST /object/{objId}` accept files with a multipart/form-data body. For the create endpoint, you can specify any arbitrary number of custom-named, unique form keys for each file you want to upload; each file will be uploaded and receive their own object identifier upon completion. (You do not need to use the fieldname "anyKey" - that's just an example!).
 - `GET /object/{objId}` is to be used the most as this is the main endpoint for users to directly accessing and downloading objects.
 - `HEAD /object/{objId}` should be used for situations where you need to get information about the object, but do not want the binary stream of the object itself.
-- `DELETE /object/{objId}` permanently deletes either the object or a specific version of the object. This is a hard delete, so make sure you mean it before calling this endpoint!
+- `DELETE /object/{objId}` deletes either the object or a specific version of the object. COMS follows the S3 standard for [deleting versioned objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html)
+  - If versioning is enabled, calling `/object/{objId}` is a soft-delete, adding a 'delete-marker' version. To restore this object, remove the delete-marker with `/object/{objectId}?versionId={VersionId of delete-marker}`. To hard-delete a versioned object, you must delete the last version `/object/{objectId}?versionId={last version}`.
+  - calling in the Delete endpoint on a bucket without versioning is a hard-delete.
 - The `GET /object` search and `PATCH /object/{objId}/public` public toggle require a backing database in order to function.
 
 ## Permission

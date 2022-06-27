@@ -32,11 +32,11 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Toggle object for public access
 * [x] Update and manage object permissions
 
-## v0.2.0 - Explicit versioning
+## v0.2.0 - Version Tracking
 
-* [ ] Explicit versioning
-* [ ] Soft-delete objects
-* [ ] Improved validation layers
+* [x] Explicit version management
+* [x] Soft-delete objects
+* [x] Enhance validation layer support
 
 ## v0.3.0 - Metadata & Tagging
 

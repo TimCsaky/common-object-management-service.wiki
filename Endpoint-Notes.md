@@ -4,15 +4,23 @@ This page outlines the general usage patterns and organization of the COMS API a
 
 ## Table of Contents
 
+- [Metadata](#metadata)
 - [Object](#object)
 - [Permission](#permission)
 - [User](#user)
+
+## Metadata
+
+*Operations for managing Metadata belonging to an S3 Object.*
+
+Metadata operation endpoints directly focus on the manipulation of metadata of S3 Objects. Each endpoint will create a copy of the object with the modified metadata attached.
+
 
 ## Object
 
 *Operations directly influencing an S3 Object. Certain operations not available without a database.*
 
-Object operation endpoints directly inflence and manipulate S3 objects and information inherent to them. These set of endpoints serve as the main core of COMS, focusing on CRUD operations for the objects themselves.
+Object operation endpoints directly influence and manipulate S3 objects and information inherent to them. These set of endpoints serve as the main core of COMS, focusing on CRUD operations for the objects themselves.
 
 - `CREATE /object` and `POST /object/{objId}` accept files with a multipart/form-data body. For the create endpoint, you can specify any arbitrary number of custom-named, unique form keys for each file you want to upload; each file will be uploaded and receive their own object identifier upon completion. (You do not need to use the fieldname "anyKey" - that's just an example!).
 - `GET /object/{objId}` is to be used the most as this is the main endpoint for users to directly accessing and downloading objects.

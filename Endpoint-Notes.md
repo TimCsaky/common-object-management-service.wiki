@@ -7,6 +7,7 @@ This page outlines the general usage patterns and organization of the COMS API a
 - [Metadata](#metadata)
 - [Object](#object)
 - [Permission](#permission)
+- [Tags](#tags)
 - [User](#user)
 
 ## Metadata
@@ -35,6 +36,12 @@ Object operation endpoints directly influence and manipulate S3 objects and info
 *Operations for managing User Access Control to S3 Objects. Not available without a database.*
 
 Permission operation endpoints directly focus on binding users to objects with permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
+
+## Tags
+
+*Operations for managing Tags belonging to an S3 Object.*
+
+Tag operation endpoints directly focus on the manipulation of tags of S3 Objects.
 
 ## User
 

@@ -41,7 +41,7 @@ Permission operation endpoints directly focus on binding users to objects with p
 
 *Operations for managing Tags belonging to an S3 Object.*
 
-Tag operation endpoints directly focus on the manipulation of tags of S3 Objects.
+Tag operation endpoints directly focus on the manipulation of tags of S3 Objects. Unlike Metadata, Tags can be modified without the need to create new versions of the object.
 
 ## User
 

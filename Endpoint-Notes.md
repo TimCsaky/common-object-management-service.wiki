@@ -37,7 +37,7 @@ Object operation endpoints directly influence and manipulate S3 objects and info
 
 Permission operation endpoints directly focus on binding users to objects with permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
 
-## Tags
+## Tag
 
 *Operations for managing Tags belonging to an S3 Object.*
 

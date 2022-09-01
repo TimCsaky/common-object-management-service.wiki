@@ -36,11 +36,13 @@ Metadata operation endpoints directly focus on the manipulation of metadata of S
 
 Tag operation endpoints directly focus on the manipulation of tags of S3 Objects. Unlike Metadata, Tags can be modified without the need to create new versions of the object.
 
-## Permission
+## [Permission](Permissions)
 
 *Operations for managing User Access Control to S3 Objects. Not available without a database.*
 
-Permission operation endpoints directly focus on binding users to objects with permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
+Permission operation endpoints directly focus on associating users to objects with specific permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
+
+More details found here: [Permissions](Permissions)
 
 ## User
 

@@ -48,13 +48,13 @@ WHile COMS can support direct file downloads in addition to the redirect flow as
 
 ## Database Structure
 
-The Postgres database is written and handled via managed, code-first migrations as specified in the repository. We generally store tables regarding users, object, permissions, and how they relate to each other. Since COMS itself is a backend-focused mocroservice, any kind of frontend line of business application can leverage COMS to extend their features and capabilities without being tied to a specific framework. The following figures depict the database schema structure as of April 2022 for the v0.1.0 release.
+The Postgres database is written and handled via managed, code-first migrations as specified in the repository. We generally store tables regarding users, object, permissions, and how they relate to each other. Since COMS itself is a backend-focused mocroservice, any kind of frontend line of business application can leverage COMS to extend their features and capabilities without being tied to a specific framework. The following figures depict the database schema structure as of September 2022 for the v0.3.0 release.
 
 ![COMS Public ERD](images/coms_erd_public.png)
 
 **Figure 3 - The public schema for a COMS database**
 
-For the most part, the database design is very simple and succinct, focusing only on the user, the object, the permissions, and how they relate to each other. We enforce foreign key integrity by invoking onUpdate and onDelete cascades in Postgres, ensuring that when entries are removed from the system, we do not have dangling references.
+For the most part, the database design is very simple and succinct, focusing only on the user, the object, the permissions, and how they relate to each other. We enforce foreign key integrity by invoking onUpdate and onDelete cascades in Postgres, ensuring that when entries are removed from the system, we do not have dangling references. Metadata and tagse are represented as many-to-many relationships in order to maximize reverse search speed and indexing.
 
 ![COMS Audit ERD](images/coms_erd_audit.png)
 
@@ -77,8 +77,20 @@ The code structure in COMS follows a simple, layered structure following best pr
 | Middleware | Contains middleware functions for handling authentication, authorization and feature toggles |
 | Routes     | Contains defined Express routes for defining the COMS API shape and invokes controllers      |
 | Services   | Contains logic for interacting with either S3 or the Database for specific tasks             |
+| Validators | Contains logic which examines and enforces incoming request shapes and patterns              |
 
 Each layer is designed to focus on one specific aspect of business logic; calls between layers are designed to be deliberate, scoped, and contained so that it is easy to tell at a glance what each piece of code is doing and what it depends on. Down the line we will also be introducing a validation layer which should be situated between the routes and controllers to ensure that incoming network calls are properly formatted before proceeding with execution.
+
+#### Middleware
+
+COMS middleware focuses on ensuring that appropriate feature toggles, authentication and authorization concerns have been handled appropriately. Express executes middleware in order of introduction, sequentially executing and then invoking the next callback as a part of its call stack. Because of this, we must ensure that the order we introduce and execute our middleware adhere to the following pattern:
+
+1. Run the `require*` middleware functions first (these generally invole the middleware found in `featureToggle.js`)
+2. Permission and authorization checks
+3. Validation and structural cheks
+4. Any remaining middleware hooks before invoking the controller
+
+This execution order must be adhered to in order to maximize security as well as failing-fast where it makes sense. For example, suppose COMS is running without a database. In this situation, should a client call an endpoint that does not function in this mode, it is more beneficial to immediately let them know of this fact, than to mask it behind authorization. On the other hand, suppose an unauthorized client peforms a malformed request. We should be blocking this request and returning an HTTP 403 as soon as possible as they are not authorized to use the service. In this situation, there is no logical reason to even check the shape of the request, as they are not even a qualified actor to use the service. By cascading and ordering our middleware in this manner, it allows us to balance security and accessibility needs while minimizing the amount of logic that needs to be executed before it can respond to the client.
 
 ### Pooling
 

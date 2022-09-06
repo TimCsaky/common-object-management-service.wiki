@@ -52,6 +52,20 @@ More details found here: [AWS: Categorizing your storage using tags](https://doc
 
 ## Usage in COMS
 
+COMS for the most part follows the general patterns found in the S3 API. To this end, since metadata is handled in `x-amz-meta-*` headers, COMS does the same. Since tags do not have quite as well of a defined structure, COMS follows the spirit of the Tagging > Tagset structure by using a deepObject query model to define multiple key/value tagsets in the query (looks like `tagset[x]=a&tagset[y]=b`). In COMS, the pattern for interacting with metadata and tags will be consistent across the entire API, so you can expect metadata in headers, and tags in the query parameters.
+
 ### General Operations
 
+For most general object operations, we recommend you to define your metadata and tags, should you need them, during the creation or uploading of the objects themselves. This is because the createObject and updateObject endpoints can both handle metadata and tags concurrently. By defining them during the creation and update stages, you can minimize the number of network calls needed to be done to COMS and the S3 endpoint.
+
+However, we do also support out-of-band metadata and tag manipulation with a set of PATCH, PUT and DELETE operands. These operations allow you to add, replace or delete metadata and tags respectively for a specific object. New object versions will be transparently generated if metadata is altered. As such, COMS is capable of allowing the full lifecycle of metadata and tag management at any point in time.
+
 ### Search
+
+One of the most powerful features of COMS is its dynamic searchObjects endpoint. It is capable of searching its database for objects which satisfy an arbitrary number of specified parameters and conditions. The major note with searching with metadata and tags is that it utilizes a set intersection model. What this means is that you can be as specific or loose with the parameters as you so choose, and the search endpoint will search for objects at the precise level of sensitivity you define.
+
+For example, should you want to find objects that have the metadata `foo=bar` and `baz=bam`, as well as also have tags `x=a` and `y=b`, you would be able to insert that into the search query with headers `x-amz-meta-foo=bar` and `x-amz-meta-baz=bam` and query params of `tagset[x]=a&tagset[y]=b` in the URL. The response of this query result should only be a list of objects which have all 4 of the parameters satisfied, as it does an intersection calculation on all the parameters you have specified.
+
+The search endpoint also allows you to search based on just the key without specifying the value, should you only want to look for objects that contain metadata or tags of that specific kind. For example, a search for `x-amz-meta-foo` in the header with an empty string value and a tag of `tagset[x]` only would yield a list of objects that only have at least a metadata key of foo and a tag key of x.
+
+These metadata and tag selectors can also be intersected with all the other query parameters supported by the search query endoint, and it will be able to resolve your resultant object set with the exact level of specificity you are looking for.

@@ -24,17 +24,21 @@ Object operation endpoints directly influence and manipulate S3 objects and info
   - calling in the Delete endpoint on a bucket without versioning is a hard-delete.
 - The `GET /object` search and `PATCH /object/{objId}/public` public toggle require a backing database in order to function.
 
-### Metadata
+### [Metadata](Metadata-Tag)
 
 *Operations for managing Metadata belonging to an S3 Object.*
 
 Metadata operation endpoints directly focus on the manipulation of metadata of S3 Objects. Each endpoint will create a copy of the object with the modified metadata attached.
 
-### Tag
+More details found here: [Metadata and Tags](Metadata-Tag)
+
+### [Tag](Metadata-Tag)
 
 *Operations for managing Tags belonging to an S3 Object.*
 
 Tag operation endpoints directly focus on the manipulation of tags of S3 Objects. Unlike Metadata, Tags can be modified without the need to create new versions of the object.
+
+More details found here: [Metadata and Tags](Metadata-Tag)
 
 ## [Permission](Permissions)
 

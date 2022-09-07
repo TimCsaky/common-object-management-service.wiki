@@ -40,9 +40,11 @@ Below is a rough outline of the features that we are targeting for COMS.
 
 ## v0.3.0 - Metadata & Tagging
 
-* [ ] Object metadata
-* [ ] Object tagging
-* [ ] Object discovery via metadata/tagging
+* [x] Object metadata
+* [x] Object tagging
+* [x] Object discovery via metadata/tagging
+
+## v0.4.0 - TBD
 
 ## v1.0.0 - TBD
 

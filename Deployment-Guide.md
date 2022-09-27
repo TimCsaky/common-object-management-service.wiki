@@ -61,3 +61,18 @@ This mode is generally recommended for systems that need both user level and adm
 
 - Both OIDC and [Basic](#basic) and [OIDC](#oidc) authentication modes are simutaneously enabled
 - Requires a database
+
+
+## Local S3 Store
+
+### MinIO
+
+At this time COMS does not properly support MinIO. Although it is possible to set up and connect to a local MinIO store by changing your local.json, file uploads will fail as an expected header (content-length) is not present. A current workaround is to hard code your file size into the PutObject request, but this will only work for uploading one specific file.
+
+(`"objectStorage": {
+    "accessKeyId": youraccesskey,
+    "bucket": yourbucket,
+    "endpoint": "http://127.0.0.1:9000",
+    "key": yourpathkey,
+    "secretAccessKey": yoursecretaccesskey
+  }`) 

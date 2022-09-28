@@ -44,7 +44,7 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Object tagging
 * [x] Object discovery via metadata/tagging
 
-## v0.4.0 - TBD
+## v0.4.0 - Modified API to accommodate a hosted API and a hosted service....
 
 ## v1.0.0 - TBD
 

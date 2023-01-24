@@ -67,7 +67,7 @@ This mode is generally recommended for systems that need both user level and adm
 
 ### MinIO
 
-At this time COMS does not properly support MinIO. Although it is possible to set up and connect to a local MinIO store by changing your local.json, file uploads will fail as an expected header (content-length) is not present. A current workaround is to hard code your file size into the PutObject request, but this will only work for uploading one specific file.
+It is possible to set up and connect to a local MinIO store by changing your local.json.
 
 (`"objectStorage": {
     "accessKeyId": youraccesskey,

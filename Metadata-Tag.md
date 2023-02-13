@@ -69,3 +69,5 @@ For example, should you want to find objects that have the metadata `foo=bar` an
 The search endpoint also allows you to search based on just the key without specifying the value, should you only want to look for objects that contain metadata or tags of that specific kind. For example, a search for `x-amz-meta-foo` in the header with an empty string value and a tag of `tagset[x]` only would yield a list of objects that only have at least a metadata key of foo and a tag key of x.
 
 These metadata and tag selectors can also be intersected with all the other query parameters supported by the search query endoint, and it will be able to resolve your resultant object set with the exact level of specificity you are looking for.
+
+The results of search may be scoped to a current user's permissions by enabling the COMS `PrivacyMask` configuration. Please see the [Deployment Guide](Deployment-Guide#Privacy-Mode) for more details

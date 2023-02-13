@@ -62,6 +62,26 @@ This mode is generally recommended for systems that need both user level and adm
 - Both OIDC and [Basic](#basic) and [OIDC](#oidc) authentication modes are simutaneously enabled
 - Requires a database
 
+## Privacy Mode
+
+COMS can be configured to run with a stricter content privacy masking.
+
+By default, COMS will run in the standard permissive mode, allowing for greater search and discovery features, unless the `SERVER_PRIVACY_MASK` environment variable is set to true.
+
+When enabled, the COMS API endpoints that search for objects or list objects matching input parameters will not expose metadata or tags related to objects.
+
+Requests to the following endpoints will scope the results to data related to objects that the current user has READ permission for (either through the object, or inherited through the bucket in which the object exists.):
+
+- `GET /object`
+- `GET /object/tags`
+- `GET /object/metadata`
+- `GET /version/tags`
+- `GET /version/metadata`
+
+In addition, the following two endpoints that search/list all tags (or metadata) that exist in a COMS database will only return the tag/metadata `Key` and not allow you to filter by `Value`.
+
+All behaviour affected by this Privacy is ignored when the API request is authenticated using the [Basic](#basic) Authentication.
+For more details. Please see the COMS API Spec.
 
 ## Local S3 Store
 
@@ -69,10 +89,12 @@ This mode is generally recommended for systems that need both user level and adm
 
 It is possible to set up and connect to a local MinIO store by changing your local.json.
 
-(`"objectStorage": {
+```json
+"objectStorage": {
     "accessKeyId": youraccesskey,
     "bucket": yourbucket,
     "endpoint": "http://127.0.0.1:9000",
     "key": yourpathkey,
     "secretAccessKey": yoursecretaccesskey
-  }`) 
+  }
+```

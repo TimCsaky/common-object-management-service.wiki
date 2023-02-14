@@ -62,7 +62,7 @@ This mode is generally recommended for systems that need both user level and adm
 - Both OIDC and [Basic](#basic) and [OIDC](#oidc) authentication modes are simutaneously enabled
 - Requires a database
 
-## Privacy Mode
+## Privacy Mode (coming soon)
 
 COMS can be configured to run with a stricter content privacy masking.
 

@@ -73,12 +73,15 @@ When enabled, the COMS API endpoints that search for objects or list objects mat
 Requests to the following endpoints will scope the results to data related to objects that the current user has READ permission for (either through the object, or inherited through the bucket in which the object exists.):
 
 - `GET /object`
-- `GET /object/tags`
+- `GET /object/tagging`
 - `GET /object/metadata`
-- `GET /version/tags`
+- `GET /version/tagging`
 - `GET /version/metadata`
 
-In addition, the following two endpoints that search/list all tags (or metadata) that exist in a COMS database will only return the tag/metadata `Key` and not allow you to filter by `Value`.
+In addition, the following two endpoints that search/list all tags (or metadata) that exist in a COMS database will only return the tag/metadata `Key` and not allow you to filter by `Value`:
+
+- `GET /tagging`
+- `GET /metadata`
 
 All behaviour affected by this Privacy is ignored when the API request is authenticated using the [Basic](#basic) Authentication.
 For more details. Please see the COMS API Spec.

@@ -44,11 +44,20 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Object tagging
 * [x] Object discovery via metadata/tagging
 
-## v0.4.0 - Re-architected API to accommodate hosting and multi-bucket
+## v0.4.0 - Multi-tenant Bucket support
 
-* [ ] Multi-bucket support
-* [ ] Database refactor
+* [x] Multi-bucket support
+* [x] Database refactor
+* [x] Permission cascade/inheritance refactor
+* [x] API shape extensions
 
-## v0.5.0 - TBD
+## v0.5.0 - Synchronization
 
+* [ ] User-defined probe for S3 Bucket endpoint
+* [ ] Retroactive bucket/database population
+* [ ] Cron-job considerations for periodic synchronization
+* [ ] Potential merge-conflict logic for data collision scenarios
 
+## v0.6.0 - TBD
+
+* [ ] ???

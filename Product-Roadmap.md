@@ -51,6 +51,14 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Permission cascade/inheritance refactor
 * [x] API shape extensions
 
+## v0.4.1 - Hosted service in Production
+
+* [ ] Mock objection model for multiple instances; improve unit tests
+* [ ] Fix soft-delete on non-versioned buckets
+* [ ] Improve architectural documentation
+* [ ] Validate bucket credentials on add and allow folder key to be optional
+* [ ] Performance improvements
+
 ## v0.5.0 - Synchronization
 
 * [ ] User-defined probe for S3 Bucket endpoint

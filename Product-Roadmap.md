@@ -51,7 +51,7 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Permission cascade/inheritance refactor
 * [x] API shape extensions
 
-## v0.4.1 - Hosted service in Production
+## v0.4.1 - Reliability Pass
 
 * [ ] Mock objection model for multiple instances; improve unit tests
 * [ ] Fix soft-delete on non-versioned buckets

@@ -3,7 +3,7 @@
 - [Home](Home)
 - [Architecture](Architecture)
 - [Hosting Considerations](Hosting-Considerations)
-  - [Onboarding to the hosted service](Onboarding-to-the-Hosted-Service)
+  - [Hosted Service Onboarding](Hosted-Service-Onboarding)
 - [Deployment Guide](Deployment-Guide)
 - [General Use](General-Use)
 - [Endpoint Notes](Endpoint-Notes)

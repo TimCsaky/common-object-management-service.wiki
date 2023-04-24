@@ -1,5 +1,3 @@
-# Metadata and Tags
-
 This page outlines the general design used for managing User Access Control to S3 Objects. This page is mainly targeted for users and for people who are planning on implementing and leveraging the API endpoints.
 
 ## Table of Contents

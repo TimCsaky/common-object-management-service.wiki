@@ -1,5 +1,3 @@
-# Product Roadmap
-
 Below is a rough outline of the features that we are targeting for COMS.
 
 ## v0.1.0 - Minimum Viable Product (MVP)

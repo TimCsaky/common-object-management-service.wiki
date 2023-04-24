@@ -1,6 +1,4 @@
 
-# Onboarding to the Hosted COMS service
-
 The COMS api is now available as a hosted service for Clients within BC Government.<br />
 <small>Note: For more custom features, consider [self-hosting COMS](https://hub.docker.com/r/bcgovimages/common-object-management-service/) in your own infrastructure.</small>
 

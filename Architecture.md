@@ -1,5 +1,3 @@
-# Architecture
-
 This page outlines the general architecture and design principles of COMS. It is mainly intended for a technical audience, and for people who want to have a better understanding of how the system works.
 
 ## Table of Contents

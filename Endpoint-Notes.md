@@ -1,5 +1,3 @@
-# Endpoint Notes
-
 This page outlines the general usage patterns and organization of the COMS API. This article is intended for a technical audience, and for people who are planning on using the API endpoints.
 
 ## Table of Contents

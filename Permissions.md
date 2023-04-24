@@ -1,5 +1,3 @@
-# Permissions
-
 This page outlines the general design used for managing User Access Control to S3 Objects. This page targets users and developers who are planning on implementing and leveraging COMS.
 
 ## Table of Contents

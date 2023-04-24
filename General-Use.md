@@ -1,5 +1,3 @@
-# General Use
-
 ### Common Use Cases:
 
 - Users of your web application submitting documents to BC Government employees.

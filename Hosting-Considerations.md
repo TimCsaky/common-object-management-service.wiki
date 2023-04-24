@@ -1,4 +1,4 @@
-### Should I self-host COMS or use the Hosted Service?
+### Should I self-host COMS or use the hosted service?
 
 Feature Comparison:
 

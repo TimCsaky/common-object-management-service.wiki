@@ -54,7 +54,7 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Improve architectural documentation
 * [x] Refactor objection model mock pattern; improve unit test coverage
 * [x] Validate bucket credentials on add and allow folder key to be optional
-* [ ] Performance improvements
+* [x] Performance improvements
 
 ## v0.5.0 - Synchronization
 

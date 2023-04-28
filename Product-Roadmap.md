@@ -56,6 +56,10 @@ Below is a rough outline of the features that we are targeting for COMS.
 * [x] Validate bucket credentials on add and allow folder key to be optional
 * [x] Performance improvements
 
+## v0.4.2 - Domain Scoped Metadata Keys
+
+* [x] Change mandatory metadata keys to be domain scoped
+
 ## v0.5.0 - Synchronization
 
 * [ ] User-defined probe for S3 Bucket endpoint

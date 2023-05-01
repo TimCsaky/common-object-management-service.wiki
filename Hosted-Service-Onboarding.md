@@ -1,9 +1,7 @@
 
-# Onboarding
-
 The COMS API is available as a hosted service for Clients within BC Government.
 
-Note: For more custom feature requirements, consider [self-hosting COMS](https://hub.docker.com/r/bcgovimages/common-object-management-service/) in your own infrastructure.
+Note: For more custom feature requirements, consider [self-hosting COMS](https://github.com/bcgov/common-object-management-service/wiki/Self-Hosting-COMS) in your own infrastructure.
 
 Details of the Hosted COMS service:
 
@@ -15,10 +13,8 @@ Details of the Hosted COMS service:
 
 **For basic features, see the [General Use](General-Use) page and [Endpoint Notes](Endpoint-Notes).**
 
-## Contact Us to find out more
+## Contact us to find out more
 
-COMS is developed by the [Common Services Team](https://bcgov.github.io/common-service-showcase/).
-
-Email: <NR.CommonServiceShowcase@gov.bc.ca>
-
+COMS is developed by the [Common Services Team](https://bcgov.github.io/common-service-showcase/).<br />
+Email: <NR.CommonServiceShowcase@gov.bc.ca><br />
 Community help: [Rocket.Chat](https://chat.developer.gov.bc.ca/channel/nr-common-services-showcase)

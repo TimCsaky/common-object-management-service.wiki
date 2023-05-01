@@ -9,4 +9,5 @@
 - [General Use](General-Use)
 - [Hosting Considerations](Hosting-Considerations)
   - [Hosted Service Onboarding](Hosted-Service-Onboarding)
+  - [Self-Hosting COMS](Self-Hosting-COMS)
 - [Product Roadmap](Product-Roadmap)

@@ -60,13 +60,24 @@ Below is a rough outline of the features that we are targeting for COMS.
 
 * [x] Change mandatory metadata keys to be domain scoped
 
-## v0.5.0 - Synchronization
+## v0.5.0 - Filename Support
 
-* [ ] User-defined probe for S3 Bucket endpoint
+* [ ] Support arbitrary filenames for S3 Objects
+* [ ] Add First Nations glyph support to filenames
+* [ ] Track and enforce `coms-id` as an S3 tag
+* [ ] Deprecate `coms-id` and `coms-name` S3 metadata enforcement
+* [ ] Add tracking support for version-specific S3 ETags
+
+## v0.6.0 - Synchronization
+
+* [ ] Add global synchronization support for `coms-id` tags
+* [ ] Add proactive `coms-id` tag annotation support for objects
+* [ ] Add user-defined probe for S3 Bucket endpoint
+* [ ] Add retroactive backfill for existing S3 buckets and directories
 * [ ] Retroactive bucket/database population
 * [ ] Cron-job considerations for periodic synchronization
 * [ ] Potential merge-conflict logic for data collision scenarios
 
-## v0.6.0 - TBD
+## v0.7.0 - TBD
 
 * [ ] ???

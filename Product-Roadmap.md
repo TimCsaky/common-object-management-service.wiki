@@ -62,11 +62,11 @@ Below is a rough outline of the features that we are targeting for COMS.
 
 ## v0.5.0 - Filename Support
 
-* [ ] Support arbitrary filenames for S3 Objects
-* [ ] Add First Nations glyph support to filenames
-* [ ] Track and enforce `coms-id` as an S3 tag
-* [ ] Deprecate `coms-id` and `coms-name` S3 metadata enforcement
-* [ ] Add tracking support for version-specific S3 ETags
+* [x] Support arbitrary filenames for S3 Objects
+* [x] Add First Nations glyph support to filenames
+* [x] Track and enforce `coms-id` as an S3 tag
+* [x] Deprecate `coms-id` and `coms-name` S3 metadata enforcement
+* [x] Add tracking support for version-specific S3 ETags
 
 ## v0.6.0 - Synchronization
 

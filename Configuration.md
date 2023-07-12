@@ -1,19 +1,17 @@
+# Configuration
+
 This page outlines the general deployment decisions you will need to consider before standing up COMS and is mainly intended for a technical audience, and for people who want to have a better understanding of how the system features interact with each other. For instructions on running COMS, please refer to our [Application README](https://github.com/bcgov/common-object-management-service/blob/master/app/README.md).
 
-## Database Modes
 
-COMS is designed to be able to run either with or without a database present. By default, COMS will run in no database mode, unless the `DB_ENABLED` environment variable is set to true.
+## [Object Storage](os)
 
-When running without a database, your infrastructure deployment will be vastly simpler, but you will NOT have access to the following features:
+- default bucket.. behaviour
+- supports multiple providors
+- formatting
+- if undefined
 
-- OIDC based authorization and access control
-- Object/User permissions
-- User tracking/auditing
-- Metadata and tagging discovery searches
 
-If you require any of the above features, you will need to consider running COMS with a database.
-
-## Authentication Modes
+## [Authentication Modes](auth)
 
 COMS provides multiple modes of authentication. This flexibility is intended to makes COMS more *compatible* with your architecture. Depending on the roles you expect COMS to play in your use case, you will need to choose between one of the following four authentication modes:
 
@@ -60,7 +58,9 @@ This mode is generally recommended for systems that need both user level and adm
 - Both OIDC and [Basic](#basic) and [OIDC](#oidc) authentication modes are simutaneously enabled
 - Requires a database
 
-## Privacy Mode
+
+
+## [Privacy](privacy)
 
 COMS can be configured to run with a stricter content privacy masking.
 
@@ -83,19 +83,3 @@ In addition, the following two endpoints that search/list all tags (or metadata)
 
 All behaviour affected by this Privacy is ignored when the API request is authenticated using the [Basic](#basic) Authentication.
 For more details. Please see the COMS API Spec.
-
-## Local S3 Store
-
-### MinIO
-
-It is possible to set up and connect to a local MinIO store by changing your local.json.
-
-```json
-"objectStorage": {
-    "accessKeyId": youraccesskey,
-    "bucket": yourbucket,
-    "endpoint": "http://127.0.0.1:9000",
-    "key": yourpathkey,
-    "secretAccessKey": yoursecretaccesskey
-  }
-```

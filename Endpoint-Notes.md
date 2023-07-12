@@ -1,18 +1,18 @@
 This page outlines the general usage patterns and organization of the COMS API. This article is intended for a technical audience, and for people who are planning on using the API endpoints.
 
+**The COMS API is documented using the [Open API Specification](https://coms-dev.api.gov.bc.ca/api/v1/docs)**
+
 ## Table of Contents
 
 - [Bucket](#bucket)
 - [Object](#object)
   - [Metadata](#metadata)
   - [Tag](#tag)
-  - [Version](#tag)
+  - [Version](#version)
 - [Permission](#permission)
 - [User](#user)
 
 ## Bucket
-
-*Operations for managing S3 Bucket(s). Certain operations not available without a database.*
 
 Bucket operation endpoints focus on registering and tracking user-defined S3 bucket endpoints. These set of endpoints offer the usual CRUD operations for bucket resource management.
 
@@ -20,12 +20,10 @@ Bucket operation endpoints focus on registering and tracking user-defined S3 buc
 
 ## Object
 
-*Operations directly influencing an S3 Object. Certain operations not available without a database.*
-
 Object operation endpoints directly influence and manipulate S3 objects and information inherent to them. These set of endpoints serve as the main core of COMS, focusing on CRUD operations for the objects themselves.
 
-- `CREATE /object` and `POST /object/{objectId}` accept files with a multipart/form-data body. For the create endpoint, you can specify any arbitrary number of custom-named, unique form keys for each file you want to upload; each file will be uploaded and receive their own object identifier upon completion. (You do not need to use the fieldname "anyKey" - that's just an example!).
-- `GET /object/{objectId}` is to be used the most as this is the main endpoint for users to directly accessing and downloading objects.
+- Uploading (`POST /object`) or updating an object ( `POST /object/{objectId}`) accept a file in a multipart/form-data body. You can include metadata (via headers) and tags (using query params) in this request.
+- `GET /object/{objectId}` is the main endpoint for users to directly access and download a single object.
 - `HEAD /object/{objectId}` should be used for situations where you need to get information about the object, but do not want the binary stream of the object itself.
 - `DELETE /object/{objectId}` deletes either the object or a specific version of the object. COMS follows the S3 standard for [deleting versioned objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html)
   - If versioning is enabled, calling `/object/{objectId}` is a soft-delete, adding a 'delete-marker' version. To restore this object, remove the delete-marker with `/object/{objectId}?versionId={VersionId of delete-marker}`. To hard-delete a versioned object, you must delete the last version `/object/{objectId}?versionId={last version}`.
@@ -48,15 +46,13 @@ Tag operation endpoints directly focus on the manipulation of tags of S3 Objects
 
 More details found here: [Metadata and Tags](Metadata-Tag)
 
-### Version
+### [Version](Version)
 
-*Operations to list object versions. Not available without a database.*
+*Operations to list object versions.*
 
 Version specific operations focus on listing and discovering versioning information known by COMS. While the majority of version-specific operations are available as query parameters in the Objects endpoints, the `GET /object/{objectId}/version` endpoint focuses on letting users discover and list what versions are available to work with.
 
 ## [Permission](Permissions)
-
-*Operations for managing User Access Control to S3 Objects. Not available without a database.*
 
 Permission operation endpoints directly focus on associating users to objects with specific permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
 
@@ -64,6 +60,6 @@ More details found here: [Permissions](Permissions)
 
 ## User
 
-*Operations to list valid queryable users and identity providers. Not available without a database.*
+*Operations to list valid queryable users and identity providers.*
 
-User operation endpoints focus on exposing known tracked users and identity providers. All of these endpoints require a database to function. These endpoints serve as a reference point for finding the right user and identity to manipulate in the Permission endpoints. As COMS is relatively agnostic to how a user logs in (it only cares that you exist), the onus of determining which identity provider a user uses falls onto the line of business to handle, should that be something that needs monitoring.
+User operation endpoints focus on exposing known tracked users and identity providers. These endpoints serve as a reference point for finding the right user and identity to manipulate in the Permission endpoints. As COMS is relatively agnostic to how a user logs in (it only cares that you exist), the onus of determining which identity provider a user uses falls onto the line of business to handle, should that be something that needs monitoring.

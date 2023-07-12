@@ -68,4 +68,4 @@ The search endpoint also allows you to search based on just the key without spec
 
 These metadata and tag selectors can also be intersected with all the other query parameters supported by the search query endoint, and it will be able to resolve your resultant object set with the exact level of specificity you are looking for.
 
-The results of search may be scoped to a current user's permissions by enabling the COMS `PrivacyMask` configuration. Please see the [Deployment Guide](Deployment-Guide#Privacy-Mode) for more details
+The results of search may be scoped to a current user's permissions by enabling the COMS `PrivacyMask` [Configuration Option]Configuration#privacy).

@@ -60,12 +60,26 @@ However, we do also support out-of-band metadata and tag manipulation with a set
 
 ### Search
 
-One of the most powerful features of COMS is its dynamic searchObjects endpoint. It is capable of searching its database for objects which satisfy an arbitrary number of specified parameters and conditions. The major note with searching with metadata and tags is that it utilizes a set intersection model. What this means is that you can be as specific or loose with the parameters as you so choose, and the search endpoint will search for objects at the precise level of sensitivity you define.
+One of the most powerful features of COMS is its dynamic searchObjects endpoint. Using its database, It is capable of searching metadata and tags. 
 
-For example, should you want to find objects that have the metadata `foo=bar` and `baz=bam`, as well as also have tags `x=a` and `y=b`, you would be able to insert that into the search query with headers `x-amz-meta-foo=bar` and `x-amz-meta-baz=bam` and query params of `tagset[x]=a&tagset[y]=b` in the URL. The response of this query result should only be a list of objects which have all 4 of the parameters satisfied, as it does an intersection calculation on all the parameters you have specified.
+This search works using a set intersection model; you can be as specific or broad with your search parameters, and the search endpoint will happily do so.
 
-The search endpoint also allows you to search based on just the key without specifying the value, should you only want to look for objects that contain metadata or tags of that specific kind. For example, a search for `x-amz-meta-foo` in the header with an empty string value and a tag of `tagset[x]` only would yield a list of objects that only have at least a metadata key of foo and a tag key of x.
+For example, to search objects with the following criteria...
 
-These metadata and tag selectors can also be intersected with all the other query parameters supported by the search query endoint, and it will be able to resolve your resultant object set with the exact level of specificity you are looking for.
+* **Metadata:** `foo=bar`, `baz=bam`
 
-The results of search may be scoped to a current user's permissions by enabling the COMS `PrivacyMask` [Configuration Option]Configuration#privacy).
+* **Tags:** `x=a`, `y=b`
+
+...add the following to the API call:
+
+* **Headers:** `x-amz-meta-foo=bar` ,  `x-amz-meta-baz=bam`
+
+* **Query parameters:** `tagset[x]=a&tagset[y]=b`
+
+The response will be a list of objects that have all of the specified metadata and tags (as expected for a set intersection).
+
+The search endpoint also allows you to search objects with a specific key without a corresponding value. For example, searching for objects with the metadata `foo` (i.e. `x-amz-meta-foo=""`) and tag `x` (i.e. `tagset[x]`) will return objects that have the specified metadata and tags, regardless of what the corresponding values are.
+
+These metadata and tag selectors can also be combined with other supported query parameters for [the search query endpoint](https://coms-dev.api.gov.bc.ca/api/v1/docs#tag/Object/operation/searchObjects).
+
+Search results can also be scoped to a current user's permissions by enabling the COMS `PrivacyMask` [Configuration Option](Configuration#privacy).

@@ -1,22 +1,20 @@
-This page outlines the general architecture and design principles of COMS. It is mainly intended for a technical audience, and for people who want to have a better understanding of how the system works.
+This page outlines the architecture and deployent features of the BC Gov Hosted COMS service. It is mainly intended for a technical audience, and for people who want to have a better understanding of how we have the service deployed.
+
+**Note:** For more details of the COMS application itself and how it works, see the [Architecture](Architecture) overview.
 
 ## Table of Contents
 
 - [Infrastructure](#infrastructure)
-  - [High Availability](#high-availability)
-  - [Network Connectivity](#network-connectivity)
-  - [Client Connectivity](#client-connectivity)
-- [Database Structure](#database-structure)
-- [Code Design](#code-design)
-  - [Organization](#organization)
-  - [Pooling](#pooling)
-  - [Horizontal Autoscaling](#horizontal-autoscaling)
+- [High Availability](#high-availability)
+- [Network Connectivity](#network-connectivity)
+- [Database connection Pooling](#database-connection-pooling)
+- [Horizontal Autoscaling](#horizontal-autoscaling)
 
 ## Infrastructure
 
 The BC Govt. Hosted COMS service runs on the OpenShift container ecosystem. The following diagram provides a general logical overview of main component relations. Main network traffic flows are shown in fat arrows, while secondary network traffic relations are shown with a simple black line.
 
-![COMS Architecture](images/coms_architecture.png)
+![Hosted COMS Architecture](images/coms_architecture.png)
 
 **Figure 1 - The general infrastructure and network topology of the BC Govt. hosted COMS**
 
@@ -30,13 +28,7 @@ In general, all network traffic enters through the BC Govt. API Gateway. A speci
 
 COMS uses a database network pool to maintain persistent database connections. Pooling allows the service to avoid the overhead of repeated TCP/IP 3-way handshakes to start a connection. By reusing existing connections in a network pool, we can pipeline and improve network efficiency. We pool connections from COMS to Patroni within our architecture. The OpenShift load balancer follows general default Kubernetes scheduling behavior.
 
-### Client Connectivity
-
-Client applications using the hosted COMS service need to use the SSO standard realm.
-see <client authentication> section for the standard Open ID Connect flow.
-
-
-### Pooling
+### Database connection Pooling
 
 We introduced network pooling for Patroni connections to mitigate network traffic overhead. As our volume of traffic increased, it became expensive to create and destroy network connections for each transaction. While low volumes of traffic are capable of operating without any notable delay to the user, we started encountering issues when scaling up and improving total transaction flow within COMS.
 

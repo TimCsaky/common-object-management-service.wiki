@@ -1,6 +1,6 @@
 This page outlines the general usage patterns and organization of the COMS API. This article is intended for a technical audience, and for people who are planning on using the API endpoints.
 
-**The COMS API is documented using the [Open API Specification](https://coms-dev.api.gov.bc.ca/api/v1/docs)**
+**The COMS API is documented using the [Open API Specification](https://coms.api.gov.bc.ca/api/v1/docs)**
 
 ## Table of Contents
 
@@ -8,19 +8,19 @@ This page outlines the general usage patterns and organization of the COMS API. 
 - [Object](#object)
   - [Metadata](#metadata)
   - [Tag](#tag)
-  - [Version](#version)
+  - [Versions](#versions)
 - [Permission](#permission)
 - [User](#user)
 
 ## Bucket
 
-Bucket operation endpoints focus on registering and tracking user-defined S3 bucket endpoints. These set of endpoints offer the usual CRUD operations for bucket resource management.
+Bucket operations offer the usual CRUD operations for bucket resource management. For example:
 
 - `CREATE /bucket` and `PATCH /bucket/{bucketId}` will pre-emptively check to see if the proposed credential changes represent a network-accessible bucket. These endpoints will yield an error if it is unable to validate the bucket.
 
 ## Object
 
-Object operation endpoints directly influence and manipulate S3 objects and information inherent to them. These set of endpoints serve as the main core of COMS, focusing on CRUD operations for the objects themselves.
+Object endpoints directly influence and manipulate S3 objects and information inherent to them. These endpoints serve as the main core of COMS, focusing on CRUD operations for the objects themselves.
 
 - Uploading (`POST /object`) or updating an object ( `POST /object/{objectId}`) accepts a file in a multipart/form-data body. You can include metadata (via headers) and tags (using query params) in this request.
 - `GET /object/{objectId}` is the main endpoint for users to directly access and download a single object.
@@ -30,36 +30,28 @@ Object operation endpoints directly influence and manipulate S3 objects and info
   - calling in the Delete endpoint on a bucket without versioning is a hard-delete.
 - The `GET /object` search and `PATCH /object/{objectId}/public` public toggle require a backing database in order to function.
 
-### [Metadata](Metadata-Tag)
-
-*Operations for managing Metadata belonging to an S3 Object.*
+### Metadata
 
 Metadata operation endpoints directly focus on the manipulation of metadata of S3 Objects. Each endpoint will create a copy of the object with the modified metadata attached.
 
 More details found here: [Metadata and Tags](Metadata-Tag)
 
-### [Tag](Metadata-Tag)
-
-*Operations for managing Tags belonging to an S3 Object.*
+### Tag
 
 Tag operation endpoints directly focus on the manipulation of tags of S3 Objects. Unlike Metadata, Tags can be modified without the need to create new versions of the object.
 
 More details found here: [Metadata and Tags](Metadata-Tag)
 
-### [Version](Version)
-
-*Operations to list object versions.*
+### Versions
 
 Version specific operations focus on listing and discovering versioning information known by COMS. While the majority of version-specific operations are available as query parameters in the Objects endpoints, the `GET /object/{objectId}/version` endpoint focuses on letting users discover and list what versions are available to work with.
 
-## [Permission](Permissions)
+## Permission
 
-Permission operation endpoints directly focus on associating users to objects with specific permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
+Permission operation endpoints directly focus on associating users to objects with specific permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission/object` and `GET /permission/bucket`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific objects they have management permissions over.
 
 More details found here: [Permissions](Permissions)
 
 ## User
-
-*Operations to list valid queryable users and identity providers.*
 
 User operation endpoints focus on exposing known tracked users and identity providers. These endpoints serve as a reference point for finding the right user and identity to manipulate in the Permission endpoints. As COMS is relatively agnostic to how a user logs in (it only cares that you exist), the onus of determining which identity provider a user uses falls onto the line of business to handle, should that be something that needs monitoring.

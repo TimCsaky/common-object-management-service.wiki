@@ -1,4 +1,4 @@
-This page outlines the general design used for managing User Access Control to S3 Objects. This page is mainly targeted for users and for people who are planning on implementing and leveraging the API endpoints.
+This page outlines the general design used for managing Metadata and Tags on S3 Objects. This page is mainly targeted for users and for people who are planning on implementing and leveraging the API endpoints.
 
 ## Table of Contents
 
@@ -60,7 +60,7 @@ However, we do also support out-of-band metadata and tag manipulation with a set
 
 ### Search
 
-One of the most powerful features of COMS is its dynamic searchObjects endpoint. Using its database, It is capable of searching metadata and tags. 
+One of the most powerful features of COMS is its dynamic searchObjects endpoint. Using its database, It is capable of searching metadata and tags.
 
 This search works using a set intersection model; you can be as specific or broad with your search parameters, and the search endpoint will happily do so.
 
@@ -82,4 +82,4 @@ The search endpoint also allows you to search objects with a specific key withou
 
 These metadata and tag selectors can also be combined with other supported query parameters for [the search query endpoint](https://coms-dev.api.gov.bc.ca/api/v1/docs#tag/Object/operation/searchObjects).
 
-Search results can also be scoped to a current user's permissions by enabling the COMS `PrivacyMask` [Configuration Option](Configuration#privacy).
+Search results can also be scoped to a current user's permissions by enabling the COMS `PrivacyMask` [Privacy Configuration](Configuration#privacy-controls).

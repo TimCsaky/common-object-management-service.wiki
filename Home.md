@@ -2,49 +2,42 @@
 
 A microservice for managing access control to S3 Objects
 
-## Resources
+## Wiki Contents
 
-- [Home](Home)
+**1. API User Guide:**
 
-- API Usage Guide
-  - [Authentication](Authentication)
-  - [Endpoint Notes](Endpoint-Notes)
-    - [Permissions](Permissions)
-    - [Metadata and Tags](Metadata-Tag)
-  - [Managing buckets](Buckets)
-  - [Use-Case Examples](Use-Case-Examples)
+- [Authentication](Authentication)
+- [Endpoint Notes](Endpoint-Notes)
+  - [Permissions](Permissions)
+  - [Metadata and Tags](Metadata-Tag)
+- [Managing buckets](Buckets)
+- [Use-Case Examples](Use-Case-Examples)
 
-- Deployment-Guide - install COMS in your own environment for extra features
-  - [Architecture](Architecture) - How the API works
-    - [Database](Database)
-    - [Code Design](Code)
-  - [Configuration Options](Configuration)
-    - [Object Storage](Configuration#os)
-    - [Authentication Modes](Configuration#auth) - keycloak or basic
-    - [Bucket Credentials Encryption](Configuration#encrypt)
-    - [Privacy Controls](Configuration#privacy)
+**2. Deployment Guide**<br />
+Install COMS in your own environment for extra features
 
-- The Hosted Service
-  - [Hosting Considerations](Hosting-Considerations)
-  - [Hosted Service Architecture](Hosted-Architecture)
-  - [Hosted Service Onboarding](Hosted-Service-Onboarding)
-    - [User Authentication]()
-      - only OIDC AUth option (refer to deployment guide > auth modes)
-      - no service accounts except basic auth in seelf-hosted mode
-    - buckets (provision)
-    - data security (ref: bucket creds encryption)
-    - privacy (privacy mpde)
-    - dev > dev etc
+- [Self-Hosting COMS](Self-Hosting-COMS)
+- [Architecture](Architecture)
+  - [Database](Architecture#database-structure)
+  - [Code Design](Architecture#code-design)
+- [Configuration Options](Configuration)
 
-      describe limitations
-      link to FAQ
+**3. The Hosted Service:**<br />
+Find out if the BC Gov Hosted COMS service will work for you?
 
-- [Product Roadmap](Product-Roadmap)
+- [Hosted Service Onboarding](Hosted-Service-Onboarding)
+- [Hosting Considerations](Hosting-Considerations)
+- [Hosted Service Architecture](Architecture-Hosted)
+
+
+<br />
+
+**4. [Product Roadmap](Product-Roadmap)**
+
+***
 
 ### Contacts
 
-COMS is developed by the [Common Services Team](https://bcgov.github.io/common-service-showcase/).
-
-Email: <NR.CommonServiceShowcase@gov.bc.ca>
-
+COMS is developed by the [Common Services Team](https://bcgov.github.io/common-service-showcase/).<br />
+Email: <NR.CommonServiceShowcase@gov.bc.ca><br />
 Community help: [Rocket.Chat](https://chat.developer.gov.bc.ca/channel/nr-common-services-showcase)

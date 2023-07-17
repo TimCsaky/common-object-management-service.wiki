@@ -15,7 +15,7 @@ This page outlines the general design used for managing User Access Control to S
 
 ## Overview
 
-One of the core features of COMS is its focus on leveraging your specified Identity and Access Management (IAM) provider to manage access control and permissions to your resources. Secured access bucket and object resources are enforced when COMS is running in either OIDCAUTH or FULLAUTH mode with a database. There are several notable nuances to how COMS leverages these permissions that we will discuss in further depth below.
+One of the core features of COMS is its focus on leveraging your specified Identity and Access Management (IAM) provider to manage access control and permissions to your resources. Secured access bucket and object resources are enforced when COMS is running in either OIDCAUTH or FULLAUTH mode. There are several notable nuances to how COMS leverages these permissions that we will discuss in further depth below.
 
 ## Access Model
 
@@ -32,9 +32,9 @@ The key thing to take from COMS access control model is its decentralized design
 There are a suite of endpoints under the `/permission` path available for users to be able to interact with the COMS permission system. These endpoints directly focus on the following goals:
 
 - List and search for all resources that a user has explicit or implicit permissions to
-- Create, update and delete permission bindings for users to bucket and/or object resource
+- Create, update and delete permission bindings for users to bucket or object resource
 
-Permission operation endpoints directly focus on associating users to resources with specific permissions. All of these endpoints require a database to function. Existing permissions can be searched for using `GET /permission`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific resources they have management permissions over.
+Permission operation endpoints directly focus on associating users to resources with specific permissions. Existing permissions can be searched for using `GET /permission/<bucket or object>`, and standard create, read and delete operations for permissions exist to allow users to modify access control for specific resources they have management permissions over.
 
 Any authorized user will be able to query for the current permission states to determine whether they have access to certain resources. However, only users that have the `MANAGE` permission for their associated resources will be able to modify, grant and revoke permissions to their specific resource at their discretion.
 
@@ -169,7 +169,7 @@ The above permission system will only be enforced if your instance of COMS is ru
 - Both `NOAUTH` and `BASICAUTH` modes will completely ignore permissions as they are not in scope of permission and security enforcement. This applies whether there is a backing database or not.
 - While running in `FULLAUTH` mode, if the client authenticates with a Basic authorization header, permissions are ignored as basic auth behaves as a system superuser and has "sudo" permissions to the COMS system. This applies whether there is a backing database or not.
 
-For more specific information on COMS deployment modes and how they differ, please take a look at the [Deployment Guide](Deployment-Guide).
+For more specific information on COMS deployment modes and how they differ, please take a look at the COMS [Configuration guide](Configuration#authentication-modes).
 
 ## Overrides
 

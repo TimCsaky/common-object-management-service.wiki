@@ -2,23 +2,15 @@ This page outlines the general architecture and design principles of COMS. It is
 
 ## Table of Contents
 
-- [Architecture](#architecture)
+- [Infrastructure](#infrastructure)
 - [Database Structure](#database-structure)
 - [Code Design](#code-design)
-  - [Organization](#organization)
 
-## Architecture
+## Infrastructure
 
-<simplified diagram here of COMS, DB, OS and keycloak + CLIENT APP (optional)>
+![COMS Architecture](images/coms_self_architecture.png)
 
 **Figure 1 - The general infrastructure and network topology of COMS**
-
-### Client Application
-
-User clients of COMS will generally need to authenticate with the standard Open ID Connect flow first before requesting a specific resource. In Figure 2, we show the general step-by-step connection order that occurs between the client, COMS and S3.
-
-<reference AUthentication page here> ?/
-
 
 ## Database Structure
 
@@ -60,11 +52,6 @@ Each layer is designed to focus on one specific aspect of business logic. Calls 
 COMS middleware focuses on ensuring that the appropriate business logic filters are applied as early as possible. Concerns such as feature toggles, authentication and authorization are handled here. Express executes middleware in the order of introduction. It will sequentially execute and then invoke the next callback as a part of its call stack. Because of this, we must ensure that the order we introduce and execute our middleware adhere to the following pattern:
 
 1. Run the `require*` middleware functions first (these generally invole the middleware found in `featureToggle.js`)
-2. Permission and authorization checks
-3. Validation and structural cheks
+2. Validation and structural cheks
+3. Permission and authorization checks
 4. Any remaining middleware hooks before invoking the controller
-
-This execution order must followed to maximize security as well as failing-fast where it makes sense. For example, suppose COMS is running without a database. In this situation, should a client call an endpoint that does not function in this mode, it is more beneficial to immediately let them know of this fact, than to mask it behind authorization.
-
-On the other hand, suppose an unauthorized client peforms a malformed request. We should be blocking this request and returning an HTTP 403 as soon as possible as they are not authorized to use the service. In this situation, there is no logical reason to even check the shape of the request, as they are not even a qualified actor to use the service. We can maximize security and accessibility concerns when the middleware executes in the right order. This minimizes the amount of logic that needs to be executed before it can respond to the client.
-

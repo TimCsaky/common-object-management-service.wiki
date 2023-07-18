@@ -1,7 +1,7 @@
 
 To compare with features with the BC Gov Hosted Service, see the [Hosting Considerations](Hosting-Considerations) page.
 
-## Reasons to self host
+## Reasons to self-host
 
 - There's a [Docker image](https://hub.docker.com/r/bcgovimages/common-object-management-service/) and [Helm chart](https://github.com/bcgov/common-object-management-service/blob/master/charts/coms/Chart.yaml) to help deploy COMS on OpenShift.
 - Your application uses a custom OIDC realm or has custom integration requirements with other IDPs.

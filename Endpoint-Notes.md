@@ -27,7 +27,7 @@ Object endpoints directly influence and manipulate S3 objects and information in
 - `HEAD /object/{objectId}` should be used for situations where you need to get information about the object, but do not want the binary stream of the object itself.
 - `DELETE /object/{objectId}` deletes either the object or a specific version of the object. COMS follows the S3 standard for [deleting versioned objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html)
   - If versioning is enabled, calling `/object/{objectId}` is a soft-delete, adding a 'delete-marker' version. To restore this object, remove the delete-marker with `/object/{objectId}?versionId={VersionId of delete-marker}`. To hard-delete a versioned object, you must delete the last version `/object/{objectId}?versionId={last version}`.
-  - calling in the Delete endpoint on a bucket without versioning is a hard-delete.
+  - Calling in the Delete endpoint on a bucket without versioning is a hard-delete.
 - The `GET /object` search and `PATCH /object/{objectId}/public` public toggle require a backing database in order to function.
 
 ### Metadata

@@ -44,7 +44,7 @@ Other general key notes to consider when implementing user-defined tags are the 
 - Tags that are associated with an object must have unique tag keys.
 - A tag key can be up to 128 Unicode characters in length
 - A tag value can be up to 256 Unicode characters in length.
-- The key and values are case sensitive.
+- Keys and values are case sensitive.
 
 More details found here: [AWS: Categorizing your storage using tags](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-tagging.html)
 

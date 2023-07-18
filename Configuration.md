@@ -16,7 +16,7 @@ environment variables for the COMS application are listed [here](https://raw.git
 
 ## Object Storage
 
-This group of variables define a **default** object storage location and bucket. A default is required and provides the scope for various COMS endpoints where bucketId is optional. If no bucketId parameter is passed, the defaul bucket will be used.
+This group of variables define a **default** object storage location and bucket. A default is required and provides the scope for various COMS endpoints where bucketId is optional. If no bucketId parameter is passed, the default bucket will be used.
 
 ```sh
 "objectStorage": {
@@ -76,7 +76,7 @@ This mode is generally recommended for systems where you expect to use COMS at a
 
 This mode is generally recommended for systems that need both user level and administrative level access to objects. This grants the full suite of functionality COMS offers, but care must be taken to ensure that access to objects is done securely from your line of business application.
 
-- Both OIDC and [Basic](#basic) and [OIDC](#oidc-keycloak) authentication modes are simutaneously enabled
+- Both OIDC and [Basic](#basic) and [OIDC](#oidc-keycloak) authentication modes are simultaneously enabled
 
 ### Unauthenticated
 
@@ -89,7 +89,7 @@ This mode is generally recommended when you expect to run COMS in a highly secur
 
 ## Bucket Credential encryption
 
-In a multi-bucket COMS deployment (where buckets exist in the COMS database, in addition to the [default bucket](#object-storage)), bucket credentials (`Access Key ID` and `Secret Access Key`) are stored in the database as encrpted strings. Encryption is done by NodeJS's internal `crypto` library. The key for encrption is assigned to the `SERVER_PASSPHRASE` environment variable, and is only available inside the scope of the COMS app container.
+In a multi-bucket COMS deployment (where buckets exist in the COMS database, in addition to the [default bucket](#object-storage)), bucket credentials (`Access Key ID` and `Secret Access Key`) are stored in the database as encrypted strings. Encryption is done by NodeJS's internal `crypto` library. The key for encryption is assigned to the `SERVER_PASSPHRASE` environment variable, and is only available inside the scope of the COMS app container.
 
 ```sh
   "server": {
@@ -100,7 +100,7 @@ In a multi-bucket COMS deployment (where buckets exist in the COMS database, in 
 
 ## Privacy Controls
 
-COMS can be configured to run with a stricter content privacy masking. This is typically required when you want to limit object search results to just data thatthe current user has `READ` permission for.
+COMS can be configured to run with a stricter content privacy masking. This is typically required when you want to limit object search results to just data that the current user has `READ` permission for.
 
 By default, COMS will run in the standard permissive mode, allowing for greater search and discovery features, unless the `SERVER_PRIVACY_MASK` environment variable is set to true.
 

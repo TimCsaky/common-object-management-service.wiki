@@ -51,7 +51,7 @@ Each layer is designed to focus on one specific aspect of business logic. Calls 
 
 COMS middleware focuses on ensuring that the appropriate business logic filters are applied as early as possible. Concerns such as feature toggles, authentication and authorization are handled here. Express executes middleware in the order of introduction. It will sequentially execute and then invoke the next callback as a part of its call stack. Because of this, we must ensure that the order we introduce and execute our middleware adhere to the following pattern:
 
-1. Run the `require*` middleware functions first (these generally invole the middleware found in `featureToggle.js`)
-2. Validation and structural cheks
+1. Run the `require*` middleware functions first (these generally involve the middleware found in `featureToggle.js`)
+2. Validation and structural checks
 3. Permission and authorization checks
 4. Any remaining middleware hooks before invoking the controller

@@ -23,7 +23,7 @@ Some important aspects of the hosted service to consider:
 
 ### Additional features
 
-- **BCBox Integration:** Using the Hosted COMS service has the added benefit of being able to integrate your application with [BCBox](https://bcbox.nrs.gov.bc.ca/) - a hosted drop-box type interface for sharing files.
+- **BCBox Integration:** Using the Hosted COMS service has the added benefit of being able to integrate your application with [BCBox](https://bcbox.nrs.gov.bc.ca/) - a hosted Dropbox-style interface for sharing files.
 
 - A **Synchronization** feature is [coming soon](Product-Roadmap) that will allow COMS to manage objects that were in the bucket or are handled outside of the COMS API.
 

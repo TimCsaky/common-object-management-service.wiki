@@ -10,7 +10,7 @@ This page outlines the general deployment decisions you will need to consider be
 
 
 The configuration of COMS is done using the NodeJS [config](https://www.npmjs.com/package/config) library.
-environment variables for the COMS application are listed [here](https://raw.githubusercontent.com/bcgov/common-object-management-service/master/app/config/custom-environment-variables.json). These variables can be created in each deployment environment. In this page we explain these configuration options:
+Environment variables for the COMS application are listed [here](https://raw.githubusercontent.com/bcgov/common-object-management-service/master/app/config/custom-environment-variables.json). These variables can be created in each deployment environment. In this page we explain these configuration options:
 
 **Note:** Some features are enabled using `enabled: "true"`. To disable the feature, omit this line (or environment variable) entirely from your config.
 
@@ -40,7 +40,7 @@ COMS provides a combination of authentication modes, intended to makes COMS more
 
 ### OIDC (Keycloak)
 
-This mode is generally recommended for systems where you expect users to interact with COMS in parallel to your line of business application. Here you specify a single OIDC (eg Keycloak) realm. Client app user JWT's must also be issued in this realm.
+This mode is generally recommended for systems where you expect users to interact with COMS in parallel to your line of business application. Here you specify a single OIDC (e.g. Keycloak) realm. Client app user JWT's must also be issued by this realm.
 
 - Clients require an OIDC JWT Authorization token header ([RFC 9068](https://datatracker.ietf.org/doc/html/rfc9068))
 - In this mode, COMS should be configured to use the same OIDC realm as your client application
@@ -126,5 +126,5 @@ In addition, the following two endpoints that search/list all tags (or metadata)
 - `GET /tagging`
 - `GET /metadata`
 
-All behaviour affected by this Privacy is ignored when the API request is authenticated using the [Basic](#basic) Authentication.
+All behaviour affected by this Privacy is ignored when the API request is authenticated using [Basic](#basic) Authentication.
 For more details. Please see the COMS API Spec.

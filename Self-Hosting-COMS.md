@@ -20,7 +20,7 @@ To run COMS on your local computer, see the following::
 - [Application README](https://github.com/bcgov/common-object-management-service/blob/master/app/README.md)
 - [Docker Image](https://hub.docker.com/r/bcgovimages/common-object-management-service/)
 - [GitHub repo](https://github.com/bcgov/common-object-management-service/)
-- [API Specifiction](https://coms.api.gov.bc.ca/api/v1/docs)
+- [API Specification](https://coms.api.gov.bc.ca/api/v1/docs)
 
 ## Contact us to find out more
 

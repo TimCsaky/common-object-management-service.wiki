@@ -1,7 +1,7 @@
 
 The COMS API is available as a hosted service for BC Government client applications.
 
-Details of the Hosted COMS service:
+Some important aspects of the hosted service to consider:
 
 ### Authentication
 
@@ -35,8 +35,8 @@ Details of the Hosted COMS service:
   - Development: [https://coms-dev.api.gov.bc.ca/api/v1/](https://coms.api.gov.bc.ca/api/v1/)
   - Test: [https://coms-test.api.gov.bc.ca/api/v1/](https://coms.api.gov.bc.ca/api/v1/)
   - Production: [https://coms.api.gov.bc.ca/api/v1/](https://coms.api.gov.bc.ca/api/v1/)
-
-
+<br /><br />
 ***
+<br />
 
 **Note:** Please also review the [Hosting Considerations](Hosting-Considerations) page, and reasons to [self-host](Self-Hosting-COMS)

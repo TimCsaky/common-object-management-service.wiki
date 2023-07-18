@@ -10,7 +10,7 @@ To compare with features with the BC Gov Hosted Service, see the [Hosting Consid
   - Refer to the different [Authentication Modes](Configuration#authentication-modes)
   - Use the default S3 bucket to use for all operations
   - Disable the strict [Privacy Controls](Configuration#privacy-controls) to make object metadata searchable
-- You want to modify COMS source code before running (it's a REST api built with NodeJS and Express)
+- You want to modify COMS source code before running (it's a REST API built with NodeJS and Express)
 - You want to be the custodians of the COMS database that contains user permissions and document metadata
 
 ## Getting started

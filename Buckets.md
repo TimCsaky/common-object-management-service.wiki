@@ -1,4 +1,3 @@
-
 ### Configuring Buckets
 
 - COMS is [configured with a 'default' bucket](Configuration#object-storage). Various object management endpoints will use this bucket if no `bucketId` parameter is provided. (**Note:** the default bucket fall-back behaviour is not available in the BC Gov Hosted COMS service.)
@@ -15,4 +14,4 @@ When you create a bucket in COMS, technically you are 'mounting' your  S3 bucket
 
 COMS will only operate with objects at that 'folder' within the actual bucket. A COMS `bucket` can more accurately be thought of as a 'mount' to a single path within a bucket.
 
-To work with objects in 'sub-folders' (with other prefixes), you can create multiple COMS 'buckets' mounted at different paths by specifying different keys.
+To work with objects in 'sub-folders' (with other prefixes), you can create multiple COMS 'buckets' for the same S3 bucket, but mounted at different paths by specifying different keys.
